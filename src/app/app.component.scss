@@ -1,0 +1,12 @@
+:host { display: block; }
+
+/* Bardziej przestronny kontener */
+.app-shell .container {
+  max-width: 1080px; /* szerokość między lg a xl – wygodna, „oddychająca” */
+}
+
+/* Oddech pod nagłówkiem */
+.app-shell .page-subhead {
+  color: var(--muted);
+  margin-top: .1rem;
+}

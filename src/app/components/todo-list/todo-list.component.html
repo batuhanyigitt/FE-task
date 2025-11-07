@@ -1,0 +1,23 @@
+<div>
+  <!-- Lista zadań -->
+  <ng-container *ngIf="items.length; else empty">
+    <div class="list-group">
+      <div class="list-group-item py-3" *ngFor="let t of items; trackBy: trackById">
+        <todo-item
+          [task]="t"
+          [opened]="openedId === t.id"
+          (toggleOpen)="onToggleOpen(t.id)"
+          (toggleComplete)="toggled.emit(t.id)"
+          (remove)="removed.emit(t.id)">
+        </todo-item>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Stan pusty -->
+  <ng-template #empty>
+    <div class="text-center muted py-5">
+      <i class="bi bi-inboxes me-2"></i> Brak zadań spełniających wybrane filtry.
+    </div>
+  </ng-template>
+</div>

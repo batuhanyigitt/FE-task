@@ -1,0 +1,28 @@
+<form [formGroup]="form" class="row g-3 align-items-end">
+  <div class="col-12 col-md-4">
+    <label class="form-label">Nazwa</label>
+    <input type="text" class="form-control" placeholder="Szukaj po nazwie..." formControlName="name" />
+  </div>
+
+  <div class="col-6 col-md-4">
+    <label class="form-label">Data</label>
+    <input type="date" class="form-control" formControlName="date" />
+  </div>
+
+  <div class="col-6 col-md-3">
+    <label class="form-label">Status</label>
+    <select class="form-select" formControlName="status">
+      <option value="">Wszystkie</option>
+      <option>Zaplanowane</option>
+      <option>W toku</option>
+      <option>Zakończone</option>
+      <option>Anulowane</option>
+    </select>
+  </div>
+
+  <div class="col-12 col-md-1">
+    <button type="button" class="btn btn-outline-secondary w-100" (click)="clear()">
+      <i class="bi bi-x-lg me-1"></i> Wyczyść
+    </button>
+  </div>
+</form>

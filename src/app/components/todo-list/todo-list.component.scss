@@ -1,0 +1,17 @@
+:host { 
+  display: block; /* kontener hosta komponentu */
+}
+
+/* Element listy w wariancie „timeline”: przezroczyste tło + przerywana linia oddzielająca */
+.list-group-item {
+  background: transparent;                       /* brak własnego tła (dziedziczy „glass” z rodzica) */
+  border: 0;                                      /* usuwamy standardowe obramowanie */
+  border-bottom: 1px dashed rgba(255, 255, 255, .12); /* delikatny, przerywany separator */
+  padding-left: .25rem;                           /* kompaktowe odstępy poziome */
+  padding-right: .25rem;
+}
+
+/* Ostatni element bez separatora na dole */
+.list-group-item:last-child { 
+  border-bottom: 0; 
+}

@@ -1,1 +1,611 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===============================
+   MOTYW — Jasne szkło, wysoki kontrast
+   =============================== */
+   :root {
+    /* Tło */
+    --bg: #f7f8fb;
+    --bg-grad-a: #ffffff;
+    --bg-grad-b: #f7f8fb;
+    --bg-grad-c: #eef2f9;
+  
+    /* Tekst */
+    --text: #0d1321;     /* tekst główny (bardzo ciemny granat/czerń) */
+    --muted: #5b667a;    /* tekst drugorzędny */
+  
+    /* Powierzchnie */
+    --card: rgba(13,19,33,0.04);       /* bardzo jasna szarość, efekt szkła */
+    --card-strong: rgba(13,19,33,0.08);
+  
+    /* Kolory marki / akcenty */
+    --primary: #3a7afe;   /* żywy, ale korporacyjny niebieski */
+    --accent:  #7c59ff;   /* fioletowy akcent */
+    --success: #1a9c58;   /* zielony */
+    --warning: #c98100;   /* bursztyn */
+    --danger:  #d63e5f;   /* ciemny róż/czerwony */
+  
+    /* Tokeny UI */
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(13,19,33,.12);
+  
+    /* Gęstość (stała) */
+    --density-y: 0.9rem;
+    --density-gap: .75rem;
+  }
+  
+  /* ===============================
+     BAZA / POWŁOKA APLIKACJI
+     =============================== */
+  .app-shell {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--text);
+    background: radial-gradient(
+      1200px 600px at 10% 0%,
+      var(--bg-grad-a) 0%,
+      var(--bg-grad-b) 40%,
+      var(--bg-grad-c) 100%
+    );
+    min-height: 100vh;
+  }
+  
+  /* Nagłówki i pomocnicze */
+  .app-shell h1, .app-shell .h1, .app-shell .h2, .app-shell .h3 {
+    color: var(--text);
+    letter-spacing: .2px;
+  }
+  .app-shell .muted, .page-subhead { color: var(--muted); }
+  
+  /* ===============================
+     POWIERZCHNIE (efekt szkła)
+     =============================== */
+  .app-shell .glass,
+  .app-shell .card,
+  .app-shell .modal-content,
+  .app-shell .dropdown-menu,
+  .app-shell .list-group-item {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(13,19,33,0.08);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  
+  /* ===============================
+     PRZYCISKI
+     =============================== */
+  .app-shell .btn-primary {
+    background: linear-gradient(180deg, #4a86fe, var(--primary));
+    border: 1px solid #2f63df;
+    color: #ffffff;
+    box-shadow: 0 6px 20px rgba(58,122,254,.18);
+  }
+  .app-shell .btn-primary:hover {
+    filter: brightness(.98);
+    transform: translateY(-1px);
+  }
+  .app-shell .btn-primary:active { transform: translateY(0); }
+  
+  .app-shell .btn-outline-secondary {
+    border-color: rgba(13,19,33,.18);
+    color: var(--text);
+  }
+  .app-shell .btn-outline-secondary:hover {
+    background: rgba(13,19,33,.06);
+    border-color: rgba(13,19,33,.28);
+  }
+  
+  /* Mikrowspomagacze interakcji */
+  .app-shell .btn,
+  .app-shell .form-control,
+  .app-shell .form-select {
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease, border-color .12s ease, background-color .12s ease;
+  }
+  .app-shell .btn:hover { transform: translateY(-1px); }
+  
+  /* Wariant „subtle” przycisku */
+  .app-shell .btn-subtle {
+    background: #f2f5fb;
+    border: 1px solid #e3e8f2;
+    color: #273043;
+  }
+  .app-shell .btn-subtle:hover { background: #eaf0fb; }
+  
+  /* ===============================
+     FORMULARZE (inputy i selecty) — jasne
+     =============================== */
+  .app-shell .form-control,
+  .app-shell .form-select {
+    background: #ffffff;
+    border: 1px solid #d6dce7;
+    color: var(--text);
+  }
+  .app-shell .form-control::placeholder { color: #8a94a8; opacity: .9; }
+  
+  .app-shell .form-control:focus,
+  .app-shell .form-select:focus {
+    border-color: #9cb9ff;
+    box-shadow: 0 0 0 .2rem rgba(58,122,254,.18);
+  }
+  
+  /* Natwny select: jasne menu (bezproblemowo) */
+  .app-shell .form-select { color-scheme: light; }
+  
+  /* Paleta opcji (działa w większości przeglądarek) */
+  .app-shell .form-select option,
+  .app-shell .form-select optgroup {
+    background-color: #ffffff !important;
+    color: #0d1321 !important;
+  }
+  .app-shell .form-select option:checked,
+  .app-shell .form-select option:hover,
+  .app-shell .form-select option:focus,
+  .app-shell .form-select option:active {
+    background-color: #e9f1ff !important; /* jasny niebieski dla zaznaczenia */
+    color: #0b1324 !important;
+  }
+  
+  /* Stany nieaktywne (disabled) */
+  .app-shell .form-select:disabled,
+  .app-shell .form-control:disabled {
+    background: #f4f6fb !important;
+    color: #8b95a8 !important;
+    border-color: #e2e7f0 !important;
+  }
+  
+  /* Input daty: miejsce na natywną ikonkę */
+  .app-shell input[type="date"] {
+    background-position: right .9rem center;
+    background-size: 18px 18px;
+  }
+  
+  /* ===============================
+     ODZNAKI (badges)
+     =============================== */
+  .app-shell .badge.bg-success   { background: #e8f6ef !important; color: var(--success) !important; }
+  .app-shell .badge.bg-danger    { background: #fae9ee !important; color: var(--danger)  !important; }
+  .app-shell .badge.bg-warning   { background: #fff3db !important; color: #a86a00 !important; }
+  .app-shell .badge.bg-secondary { background: #eee9ff !important; color: var(--accent)  !important; }
+  
+  /* ===============================
+     LISTY / GĘSTOŚĆ / SEPARATORY
+     =============================== */
+  .app-shell .d-flex.gap-2 { gap: var(--density-gap) !important; }
+  
+  .app-shell .list-group-item {
+    padding-block: var(--density-y) !important;
+    background: #ffffff;       /* jasne elementy listy */
+    border: 1px solid #e6eaf3; /* delikatna krawędź */
+    border-radius: 14px;
+    margin-block: .5rem;
+  
+    /* Pasek akcentu statusu */
+    position: relative;
+    overflow: hidden;
+  }
+  .app-shell .list-group-item + .list-group-item { margin-top: .75rem; }
+  
+  /* Pasek akcentu statusu — wartości po polsku */
+  .app-shell .list-group-item[data-status="Zaplanowane"]::before,
+  .app-shell .list-group-item[data-status="W toku"]::before,
+  .app-shell .list-group-item[data-status="Zakończone"]::before,
+  .app-shell .list-group-item[data-status="Anulowane"]::before {
+    content:"";
+    position:absolute; left:0; top:0; width:4px; height:100%;
+  }
+
+  /* Kolory dla polskich statusów */
+  .app-shell .list-group-item[data-status="Zaplanowane"]::before   { background: #8aa5ff; }  /* planned */
+  .app-shell .list-group-item[data-status="W toku"]::before        { background: #3a7afe; }  /* in progress */
+  .app-shell .list-group-item[data-status="Zakończone"]::before    { background: #1a9c58; }  /* completed */
+  .app-shell .list-group-item[data-status="Anulowane"]::before     { background: #d63e5f; }  /* cancelled */
+
+  
+  /* Wiersz metadanych (data/status) */
+  .app-shell .list-group-item .muted { color: #6a7489; }
+  
+  /* Nazwa zadania wyraźniejsza */
+  .app-shell .list-group-item .fw-semibold {
+    color: #0d1321;
+    letter-spacing: .1px;
+  }
+  
+  /* Subtelne uniesienie przy najechaniu */
+  .app-shell .list-group-item { transition: transform .12s ease, box-shadow .12s ease; }
+  .app-shell .list-group-item:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(13,19,33,.08); }
+  
+  /* ===============================
+     ZWIJANIE (tylko CSS)
+     =============================== */
+  .app-shell .collapse {
+    display: block !important;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height .25s ease, opacity .2s ease, transform .2s ease;
+    transform: translateY(-2px);
+  }
+  .app-shell .collapse.show {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* ===============================
+     MODAL — jasny
+     =============================== */
+  .app-shell .modal-content {
+    background: #ffffff !important;
+    color: var(--text);
+    border: 1px solid #e2e7f0;
+  }
+  
+  /* ===============================
+     DOSTĘPNOŚĆ I PASKI PRZEWIJANIA
+     =============================== */
+  .app-shell *:focus { outline: none; }
+  .app-shell *:focus-visible {
+    outline: 2px solid rgba(58,122,254,.55);
+    outline-offset: 2px;
+  }
+  
+  /* Jasny scrollbar (tylko webkit) */
+  .app-shell ::-webkit-scrollbar { height: 10px; width: 10px; }
+  .app-shell ::-webkit-scrollbar-thumb { background: #cfd7e6; border-radius: 8px; }
+  .app-shell ::-webkit-scrollbar-thumb:hover { background: #bdc8dc; }
+  .app-shell ::-webkit-scrollbar-track { background: transparent; }
+  
+  /* Ograniczenie animacji — preferencje systemowe */
+  @media (prefers-reduced-motion: reduce) {
+    .app-shell * { transition: none !important; animation: none !important; }
+  }
+  
+  /* Pomocnicze „hover lift” */
+  .app-shell .hover-lift { transition: transform .2s ease, box-shadow .2s ease; }
+  .app-shell .hover-lift:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(13,19,33,.12); }
+  
+  /* =====================================================
+     ROZSZERZENIA „PREMIUM” DLA MOTYWU JASNEGO
+     ===================================================== */
+  
+  /* Skala typograficzna */
+  .app-shell { --h1: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); --h2: clamp(1.25rem, 1.05rem + .8vw, 1.6rem); }
+  .app-shell h1, .app-shell .h1 { font-size: var(--h1); font-weight: 700; letter-spacing: .2px; }
+  .app-shell .page-subhead { color: var(--muted); font-size: .97rem; }
+  
+  /* „Włosowata” obwódka na szklanych powierzchniach */
+  .app-shell .glass { position: relative; isolation: isolate; }
+  .app-shell .glass::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(180deg, rgba(13,19,33,.12), rgba(13,19,33,.04));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+    pointer-events: none;
+  }
+  
+  /* Przyklejony pasek filtrów (dodaj .filters-sticky do kontenera) */
+  .app-shell .filters-sticky { position: sticky; top: 12px; z-index: 20; }
+  
+  /* -----------------------------------------------------
+     WARSTWA „ADVANCED LIGHT” — HERO + LISTA W STYLU OŚ CZASU
+     ----------------------------------------------------- */
+  
+  /* Sekcja hero + dekoracyjny blob */
+  .hero {
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.3));
+  }
+  .brand-grad {
+    background: linear-gradient(90deg, var(--primary), #8aa5ff 50%, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* ✅ Blob nie blokuje kliknięć i pozostaje w tle */
+  .hero-blob {
+    position: absolute;
+    right: -120px; top: -80px;
+    width: 360px; height: 360px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(58,122,254,.18), transparent 70%);
+    filter: blur(10px);
+    z-index: 0;
+    pointer-events: none;
+  }
+  /* ✅ Zawartość ponad blobem i w pełni klikalna */
+  .hero .container {
+    position: relative;
+    z-index: 1;
+  }
+  
+  /* Układ elementów listy — nowoczesny nagłówek/meta/„chipsy” */
+  .list-group-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: .5rem 1rem;
+  }
+  .item-head { display:flex; align-items:center; gap:.5rem; flex-wrap: wrap; }
+  .item-head .title { font-weight: 600; letter-spacing: .1px; color: var(--text); }
+  .item-head .title.done { text-decoration: line-through; color: #7a859a; }
+  
+  .item-meta { display:flex; align-items:center; gap:.5rem; color:#6a7489; font-size: .92rem; }
+  
+  .badge-soft {
+    background: #eef3ff; color: #3352d1;
+    border-radius: 999px; padding:.2rem .55rem; font-weight: 600;
+  }
+  .badge-soft.success { background: #e8f6ef; color: #127a44; }
+  .badge-soft.warn    { background: #fff3db; color: #a86a00; }
+  .badge-soft.danger  { background: #fae9ee; color: #9f2a44; }
+  
+  .item-actions { display:flex; align-items:center; gap:.4rem; }
+  
+  .desc-card {
+    background: var(--card); border: 1px solid rgba(13,19,33,.10);
+    border-radius: 12px; padding:.75rem .9rem;
+  }
+  
+  /* Animacja wejścia elementów listy */
+  @keyframes fadeSlideIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform:none; } }
+  .app-shell .list-group-item { animation: fadeSlideIn .28s ease both; }
+  
+  /* Button */  
+
+.filters-sticky .col-12.col-md-1 .btn {
+  font-size: .80rem;
+  line-height: 1.5;
+  padding-left: .6rem;  
+  padding-right: .97rem;
+}
+
+.filters-sticky .col-12.col-md-1 .btn .bi {
+  margin-right: .2rem !important; 
+}
+
+
+@media (max-width: 576px) {
+  .filters-sticky .col-12.col-md-1 .btn {
+    font-size: .78rem;
+    padding-left: .5rem;
+    padding-right: .5rem;
+  }
+  .filters-sticky .col-12.col-md-1 .btn .bi { margin-right: .16rem !important; }
+}
+
+
+@media (min-width: 650px) and (max-width: 820px) {
+  .filters-sticky .col-12.col-md-1 .btn {
+    font-size: .76rem;              
+    line-height: 1.35;               
+    padding-left: .56rem;             
+    padding-right: .72rem;
+    letter-spacing: .1px;           
+  }
+  .filters-sticky .col-12.col-md-1 .btn .bi {
+    margin-right: .18rem !important;
+  }
+}
+
+@media (max-height: 660px) and (min-width: 650px) and (max-width: 820px) {
+  .filters-sticky .col-12.col-md-1 .btn {
+    font-size: .75rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-shell .glass .btn-group[role="group"] {
+    display: flex !important;
+    flex-wrap: wrap !important;   
+    gap: .5rem;
+    width: 100%;
+  }
+
+  .app-shell .glass .btn-group[role="group"] > .btn {
+    flex: 1 1 calc(50% - .5rem);  
+    min-width: 0;
+    padding: .55rem .75rem;
+    font-size: .95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: .5rem !important;
+  }
+
+
+  .app-shell .glass .btn-group[role="group"] > .btn + .btn {
+    margin-left: 0 !important;
+    border-left: 0 !important;
+  }
+}
+
+
+@media (max-width: 420px) {
+  .app-shell .glass .btn-group[role="group"] > .btn {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 820px) {
+  .app-shell .glass .btn-group[role="group"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: .5rem;
+    width: 100%;
+  }
+  .app-shell .glass .btn-group[role="group"] > .btn {
+    flex: 1 1 calc(33.333% - .5rem); 
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .app-shell .glass .btn-group[role="group"] > .btn + .btn {
+    margin-left: 0 !important;
+    border-left: 0 !important;
+  }
+}
+
+  /* =====================================================
+   RESPONSYWNOŚĆ — mobile-first (fix: brak zwężania boxów)
+   ===================================================== */
+
+/* Baza: odcinamy poziomy overflow i pilnujemy box modelu */
+html, body { overflow-x: hidden; }
+* { box-sizing: border-box; }
+
+/* — XS: ≤576px — */
+@media (max-width: 576px) {
+
+  /* Kontener na pełną szerokość bez „prawego paska” */
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  /* Rynny nie wypychają layoutu */
+  .row { --bs-gutter-x: 1rem; margin-right: 0; margin-left: 0; }
+
+  /* HERO */
+  .hero .container { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+  .hero .display-6 { font-size: clamp(1.35rem, 4.5vw, 1.75rem); line-height: 1.2; }
+  .page-subhead, .lead { font-size: .975rem; }
+
+  /* Blob nie powoduje przewinięcia w prawo */
+  .hero-blob {
+    right: -10vw; top: -10vw;
+    width: clamp(180px, 55vw, 300px);
+    height: clamp(180px, 55vw, 300px);
+    max-width: 100vw; max-height: 100vw;
+    pointer-events: none;
+  }
+
+  /* Filtry: jednokolumnowo + bez sticky */
+  .filters-sticky { position: static !important; top: auto !important; z-index: auto !important; }
+  .glass.p-3, .glass.p-md-4 { padding: 1rem !important; }
+
+  .filters-sticky form {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "name"
+      "date"
+      "status"
+      "action";
+    gap: .6rem;
+    min-width: 0;
+  }
+  .filters-sticky .filter-name   { grid-area: name;   min-width: 0; }
+  .filters-sticky .filter-date   { grid-area: date;   min-width: 0; }
+  .filters-sticky .filter-status { grid-area: status; min-width: 0; }
+  .filters-sticky .filter-action { grid-area: action; justify-self: stretch; }
+  .filters-sticky .form-control,
+  .filters-sticky .form-select,
+  .filters-sticky .btn { width: 100%; min-height: 44px; max-width: 100%; }
+
+  /* LISTA: jedna kolumna, elementy nie zwężają się poniżej 100% */
+  .list-group-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr); /* klucz: pozwól się zawijać */
+    grid-template-areas:
+      "head"
+      "meta"
+      "actions"
+      "desc";
+    gap: .6rem .75rem;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden; /* nic nie „wystaje” na prawo */
+  }
+
+  .item-head, .item-meta, .item-actions, .desc-card { min-width: 0; }
+  .item-head   { grid-area: head;   display:flex; gap:.5rem; align-items:center; flex-wrap: wrap; }
+  .item-meta   { grid-area: meta;   display:flex; gap:.5rem; align-items:center; flex-wrap: wrap; row-gap:.25rem; }
+  .item-actions{ grid-area: actions;display:flex; gap:.5rem; justify-content:flex-start; flex-wrap: wrap; }
+  .desc-card   { grid-area: desc;   padding: .65rem .75rem; font-size: .95rem; }
+
+  /* NIE ZWĘŻAJ „chipów”, ale pozwól łamać w razie braku miejsca */
+  .item-meta > * { flex: 0 1 auto; min-width: 0; }
+  .item-meta .date,
+  .item-meta .badge,
+  .badge-soft { white-space: nowrap; }
+  .item-head .title { word-break: break-word; overflow-wrap: anywhere; min-width: 0; }
+
+  /* Przyciski w hero pełna szerokość na XS */
+  .row .col-lg-5 .btn { width: 100%; }
+  .row .col-lg-5 .btn + .btn { margin-top: .5rem; }
+
+  /* Pola wejściowe */
+  .form-control, .form-select { width: 100%; min-height: 44px; max-width: 100%; }
+  input[type="date"] { font-size: 1rem; }
+
+  /* Drobne: mniejsze badże i większe ikony dotykowe */
+  .badge, .badge-soft { font-size: .85rem; padding: .2rem .5rem; }
+  .btn .bi { font-size: 1.05rem; line-height: 1; }
+
+  /* Zapobiegaj jakimkolwiek poziomym „wyciekom” */
+  .app-shell, .hero { overflow-x: clip; }
+}
+
+/* — SM: 576–768px — (łagodne skalowanie, nadal bez białego pasa po prawej) */
+@media (min-width: 576px) and (max-width: 768px) {
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .row { --bs-gutter-x: 1rem; margin-right: 0; margin-left: 0; }
+
+  .list-group-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head actions"
+      "meta actions"
+      "desc desc";
+    align-items: start;
+    width: 100%;
+    max-width: 100%;
+  }
+  .item-actions { justify-content: flex-end; align-self: start; min-width: 0; }
+}
+
+/* — MD: 768–992px — */
+@media (min-width: 768px) and (max-width: 992px) {
+  .hero .container { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+  .hero .display-6 { font-size: clamp(1.7rem, 2.2vw, 2.1rem); }
+  .list-group-item { padding-block: calc(var(--density-y) + .1rem) !important; }
+  .item-meta { font-size: .95rem; }
+}
+
+/* — XL: ≥1200px — */
+@media (min-width: 1200px) {
+  .container { max-width: 1140px; }
+  .hero .container { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+  .hero-blob { right: -140px; top: -90px; width: 380px; height: 380px; filter: blur(12px); }
+  .list-group-item:hover { box-shadow: 0 12px 28px rgba(13,19,33,.10); }
+  .desc-card { line-height: 1.55; }
+}
+
+/* Telefon w poziomie */
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero .container { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+  .filters-sticky { position: static !important; }
+}
+
+/* Tryb oszczędzania danych */
+@media (max-width: 576px) {
+  @media (prefers-reduced-data: reduce) {
+    .glass, .card, .list-group-item { box-shadow: none !important; }
+    .glass, .card { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .hero-blob { display: none; }
+  }
+}
+
+
+

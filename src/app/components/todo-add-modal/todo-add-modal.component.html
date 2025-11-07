@@ -1,0 +1,52 @@
+<div class="modal fade show" tabindex="-1" role="dialog" aria-modal="true"
+     style="display:block; background: rgba(0,0,0,.5)">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Dodaj nowe zadanie</h5>
+        <button type="button" class="btn-close" aria-label="Zamknij" (click)="closed.emit()"></button>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Nazwa <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" formControlName="name" placeholder="Nazwa zadania" />
+            <div class="invalid-feedback d-block" *ngIf="form.controls['name'].touched && form.controls['name'].invalid">
+              Nazwa jest wymagana (min. 2 znaki).
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Data <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" formControlName="date" [attr.min]="(new Date() | date:'yyyy-MM-dd')" />
+            <div class="invalid-feedback d-block" *ngIf="form.controls['date'].touched && form.controls['date'].errors?.['required']">
+              Data jest wymagana.
+            </div>
+            <div class="invalid-feedback d-block" *ngIf="form.controls['date'].touched && form.controls['date'].errors?.['pastDate']">
+              Data nie może być z przeszłości.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" formControlName="status">
+              <option>Zaplanowane</option>
+              <option>W toku</option>
+              <option>Zakończone</option>
+              <option>Anulowane</option>
+            </select>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Opis</label>
+            <textarea class="form-control" rows="3" formControlName="description" placeholder="Opcjonalne szczegóły..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" (click)="closed.emit()">Anuluj</button>
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Zapisz zadanie</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
